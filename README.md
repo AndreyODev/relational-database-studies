@@ -8,7 +8,7 @@ Repositório de estudos de bancos de dados relacionais com PostgreSQL: scripts S
 
 | Arquivo | Conteúdo |
 |---|---|
-| `escola.sql` | Criação do banco `escola` e tabelas como `alunos` |
+| `escola.sql` | `CREATE DATABASE escola`, tabelas `alunos`, `professores` e `matriculas`, usuário de estudo com permissões e comandos de inserção, atualização e exclusão (ver observação em "Como usar") |
 | `aula.sql`, `Aula6_NovasTabelas.sql`, `Aula6_NovosDados.sql`, `Aula7.sql`, `Aula9.sql` | Scripts das aulas (criação de tabelas e dados de exemplo) |
 | `AtividadeRelacionamentos.sql` | Atividade de relacionamentos (dump do PostgreSQL) |
 | `Exer.sql` | Lista de exercícios |
@@ -38,10 +38,14 @@ Não há arquivo de dependências nem instruções de ambiente no repositório. 
 É necessário um servidor PostgreSQL com os bancos correspondentes criados a partir dos scripts SQL, e os parâmetros de conexão de cada script Python devem ser conferidos no próprio arquivo antes de executar. Exemplos:
 
 ```bash
-psql -U <usuario> -f escola.sql       # cria o banco escola e suas tabelas
+psql -U <usuario> -d <banco> -f escola.sql   # ver observação abaixo
 python app.py                         # API Flask (modo debug)
 python sql_tkinter.py                 # interface Tkinter
 python biblioteca/app_biblioteca.py   # interface da biblioteca
 ```
+
+Observação sobre `escola.sql`: o script executa `CREATE DATABASE escola`, mas não muda a conexão para esse banco (não há `\c escola`). Por isso, as tabelas `alunos`, `professores` e `matriculas` e as demais instruções são executadas no banco ao qual a sessão do `psql` está conectada (o indicado em `-d`), e não dentro do banco `escola`, que fica vazio. O script também cria um usuário e altera permissões; leia o arquivo antes de executá-lo.
+
+As aplicações `app.py` e `sql_tkinter.py` usam o nome de banco definido na constante `DB_NAME` de cada arquivo, que deve ser ajustada para o banco onde as tabelas foram criadas.
 
 Os scripts foram escritos como material de estudo e não foram preparados para uso em produção.
