@@ -38,13 +38,13 @@ Não há arquivo de dependências nem instruções de ambiente no repositório. 
 É necessário um servidor PostgreSQL com os bancos correspondentes criados a partir dos scripts SQL, e os parâmetros de conexão de cada script Python devem ser conferidos no próprio arquivo antes de executar. Exemplos:
 
 ```bash
-psql -U <usuario> -d <banco> -f escola.sql   # ver observação abaixo
+psql -U seu_usuario -d banco_existente -f escola.sql   # ver observação abaixo
 python app.py                         # API Flask (modo debug)
 python sql_tkinter.py                 # interface Tkinter
 python biblioteca/app_biblioteca.py   # interface da biblioteca
 ```
 
-Observação sobre `escola.sql`: o script executa `CREATE DATABASE escola`, mas não muda a conexão para esse banco (não há `\c escola`). Por isso, as tabelas `alunos`, `professores` e `matriculas` e as demais instruções são executadas no banco ao qual a sessão do `psql` está conectada (o indicado em `-d`), e não dentro do banco `escola`, que fica vazio. O script também cria um usuário e altera permissões; leia o arquivo antes de executá-lo.
+Observação sobre `escola.sql`: o script executa `CREATE DATABASE escola`, mas não muda a conexão para esse banco (não há `\c escola`). Por isso, as tabelas `alunos`, `professores` e `matriculas` e as demais instruções são executadas no banco ao qual a sessão do `psql` está conectada (no exemplo, `banco_existente`, indicado em `-d`), e não dentro do banco `escola`, que fica vazio. O script também cria um usuário e altera permissões; leia o arquivo antes de executá-lo.
 
 As aplicações `app.py` e `sql_tkinter.py` usam o nome de banco definido na constante `DB_NAME` de cada arquivo, que deve ser ajustada para o banco onde as tabelas foram criadas.
 
